@@ -1,0 +1,93 @@
+name: Chartyaan Daily video
+
+# Oracle pushes bundles/bundle_<date>.json after the evening scans -> this builds the video,
+# uploads it to YouTube as PRIVATE, and sends the link on Telegram.
+on:
+  push:
+    paths: ["bundles/bundle_*.json"]
+  workflow_dispatch:
+    inputs:
+      bundle:
+        description: "bundles/bundle_YYYY-MM-DD.json (khaali = sabse naya)"
+        required: false
+      upload:
+        description: "YouTube pe upload karein?"
+        type: boolean
+        default: true
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: Asia/Kolkata
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Which bundle
+        id: pick
+        run: |
+          B="${{ github.event.inputs.bundle }}"
+          if [ -z "$B" ]; then B=$(ls -1 bundles/bundle_*.json | sort | tail -1); fi
+          echo "bundle=$B" >> "$GITHUB_OUTPUT"
+          D=$(basename "$B" .json); echo "date=${D#bundle_}" >> "$GITHUB_OUTPUT"
+          echo "Bundle: $B"
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+
+      - name: System packages (ffmpeg, Hindi fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-color-emoji fonts-dejavu-core > /dev/null
+          mkdir -p motivation-engine/assets/fonts
+          curl -sL -o motivation-engine/assets/fonts/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf
+
+      - name: Python packages
+        run: pip install -q -r requirements.txt
+
+      - name: Build + render video
+        run: python tools/build_daily.py "${{ steps.pick.outputs.bundle }}" --render
+
+      - name: Keep the video for 3 days (Actions artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: chartyaan-daily-${{ steps.pick.outputs.date }}
+          path: |
+            daily/out/${{ steps.pick.outputs.date }}/*.mp4
+            daily/out/${{ steps.pick.outputs.date }}/thumbnail.jpg
+            daily/out/${{ steps.pick.outputs.date }}/upload.md
+          retention-days: 3
+
+      - name: Upload to YouTube (private)
+        id: yt
+        if: ${{ github.event_name == 'push' || github.event.inputs.upload == 'true' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python scripts/youtube_upload.py "daily/out/${{ steps.pick.outputs.date }}"
+
+      - name: Telegram message
+        if: always()
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOB_STATUS: ${{ job.status }}
+        run: python scripts/notify_telegram.py "daily/out/${{ steps.pick.outputs.date }}"
+
+      - name: Remember names cache
+        if: success()
+        run: |
+          git config user.name "chartyaan-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add daily/names.json
+          git diff --cached --quiet || (git commit -q -m "names cache" && git push -q) || true

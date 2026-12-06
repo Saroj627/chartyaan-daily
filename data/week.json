@@ -1,0 +1,566 @@
+{
+  "week_date": "07 NOV 2026",
+  "brand": "CHARTYAAN",
+  "voice": "hi-IN-MadhurNeural",
+  "voice_rate": "+12%",
+  "hook": {
+    "tag": "CHARTYAAN WEEKLY SCAN · 07 NOV 2026",
+    "line1": "3 STOCKS",
+    "line2": "BREAKOUT KE KAREEB?",
+    "vo": "इस हफ्ते मेरे algo scanner ने पूरे market में से तीन ऐसे stocks निकाले हैं, जो अपने 52-week high के बिल्कुल पास एक tight base बना रहे हैं — Anand Rathi Wealth, Tech Mahindra और Divi's Laboratories. आज तीनों के monthly, weekly और daily charts detail में देखेंगे."
+  },
+  "disclaimer": {
+    "text": "Ye video sirf educational purpose ke liye hai. Main SEBI registered research analyst nahi hun. Ye koi buy/sell recommendation nahi hai. Nivesh se pehle apne financial advisor se salah lein. Market me nuksan ka risk hota hai.",
+    "vo": "शुरू करने से पहले एक ज़रूरी बात. ये video सिर्फ educational purpose के लिए है. मैं SEBI registered research analyst नहीं हूँ, और ये कोई buy या sell recommendation नहीं है. निवेश से पहले अपने financial advisor से सलाह ज़रूर लें — market में नुकसान का risk होता है."
+  },
+  "method": {
+    "title": "Scanner kya dekhta hai?",
+    "cards": [
+      {
+        "icon": "high",
+        "name": "Near 52-Week High",
+        "desc": "Stock me strength dikh rahi ho",
+        "rule": "High se 0–3% neeche"
+      },
+      {
+        "icon": "range",
+        "name": "Tight 5-Day Range",
+        "desc": "Price ek chhote base me ruka hai",
+        "rule": "Range < 6%"
+      },
+      {
+        "icon": "atr",
+        "name": "ATR Contraction",
+        "desc": "Volatility sikud rahi hai",
+        "rule": "Value < 1.0 achha"
+      },
+      {
+        "icon": "vol",
+        "name": "Volume Dry-Up",
+        "desc": "Selling pressure kam ho raha hai",
+        "rule": "Value < 1.0x achha"
+      }
+    ],
+    "vo": "पहले समझते हैं कि scanner देखता क्या है. चार चीज़ें. पहली — stock अपने 52-week high के पास होना चाहिए, यानी strength दिख रही हो. दूसरी — पिछले पाँच दिन की range tight हो, मतलब base बन रहा है. तीसरी — ATR contraction, यानी volatility सिकुड़ रही है; one से कम value अच्छी मानी जाती है. और चौथी — volume dry-up, मतलब selling pressure कम हो रहा है. इन सबको मिलाकर हर stock को एक scan score मिलता है. तो चलिए, top three stocks देखते हैं."
+  },
+  "stocks": [
+    {
+      "id": "anand",
+      "ticker": "ANANDRATHI",
+      "name": "Anand Rathi Wealth",
+      "sector": "Financial Services",
+      "industry": "Asset Management",
+      "website": "anandrathiwealth.in",
+      "site_video": "assets/footage/anandrathi_site.mp4",
+      "cmp": 2373.5,
+      "score": 72,
+      "r3m": 12.9,
+      "r1m": 11.6,
+      "from_high": -0.7,
+      "range5d": 5.8,
+      "atr": 0.81,
+      "voldry": 0.7,
+      "watch": 2392.39,
+      "invalid": 2215.0,
+      "risk": 7.4,
+      "about": [
+        "Wealth management for HNI & ultra-HNI clients",
+        "Mutual funds, structured products & financial planning",
+        "Omni Financial Advisor — tech platform for MF distributors & IFAs"
+      ],
+      "metrics": [
+        [
+          "Market Cap",
+          "₹39,410 Cr",
+          "n"
+        ],
+        [
+          "PE (TTM)",
+          "87.5",
+          "b"
+        ],
+        [
+          "Forward PE",
+          "71.4",
+          "b"
+        ],
+        [
+          "Price / Book",
+          "30.6",
+          "b"
+        ],
+        [
+          "ROE",
+          "43.0%",
+          "g"
+        ],
+        [
+          "Profit Margin",
+          "31.3%",
+          "g"
+        ],
+        [
+          "Revenue Growth",
+          "+16.1%",
+          "g"
+        ],
+        [
+          "Earnings Growth",
+          "−11.9%",
+          "b"
+        ],
+        [
+          "Debt / Equity",
+          "0.05x",
+          "g"
+        ],
+        [
+          "Institutional",
+          "31.2%",
+          "n"
+        ]
+      ],
+      "good": "ROE 43% · Margin 31% · Almost zero debt",
+      "concern": "PE 87.5 · P/B 30.6 · Earnings growth −11.9%",
+      "charts": {
+        "monthly": {
+          "focus": [
+            0.75,
+            0.15
+          ],
+          "caption": "Long-term uptrend · 1-year base (900–1100) → fresh highs",
+          "chips": [
+            "Higher highs",
+            "Base breakout",
+            "Near ATH"
+          ]
+        },
+        "weekly": {
+          "focus": [
+            0.875,
+            0.2
+          ],
+          "caption": "Repeated break of structure · rising trendline support",
+          "chips": [
+            "BoS",
+            "Demand zone ~1400",
+            "RSI > 60"
+          ]
+        },
+        "daily": {
+          "focus": [
+            0.847,
+            0.225
+          ],
+          "caption": "Rising channel · bounce from demand zone · testing upper trendline",
+          "chips": [
+            "5D range 5.8%",
+            "ATR 0.81",
+            "Vol 0.70x"
+          ]
+        }
+      },
+      "vo": {
+        "intro": "Stock नंबर एक — Anand Rathi Wealth. Financial Services sector, asset management industry. Current price 2373 रुपये 50 पैसे, और scan score है 72.",
+        "business": "Company करती क्या है? Anand Rathi Wealth, high net-worth और ultra high net-worth clients के लिए wealth management करती है — mutual funds, structured products और financial planning. इसका एक technology platform भी है, Omni Financial Advisor, जो mutual fund distributors और independent advisors को client reporting और online transactions की सुविधा देता है. Website पर company अपना track record और audit insights खुलकर दिखाती है.",
+        "fund": "अब fundamentals. Market cap लगभग 39,410 करोड़. Return on equity 43 percent और profit margin 31 percent — ये बहुत strong numbers हैं, और debt लगभग zero है. Revenue भी 16 percent बढ़ा है. लेकिन चिंता की बात है valuation. PE 87 के आसपास है और price to book 30 से ऊपर. और पिछले साल की तुलना में earnings growth negative 12 percent रही है. मतलब stock में काफ़ी उम्मीदें पहले से price-in हैं.",
+        "monthly": "Monthly chart पर देखिए — 2021 से 2023 के बीच stock लगभग 150 से 1000 तक गया. फिर क़रीब एक साल तक 900 से 1100 के बीच sideways consolidation, और उसके बाद एक fresh uptrend, जो अब all-time high के पास है. Long term trend साफ़ तौर पर higher highs और higher lows का है.",
+        "weekly": "Weekly chart पर हर pullback के बाद break of structure दिखता है, यानी हर बार नया higher high. Rising trendline support दे रही है, और नीचे 1400 के आसपास एक demand zone है. Price अभी upper trendline को छू रहा है, और RSI 60 के ऊपर बना हुआ है.",
+        "daily": "Daily chart पर stock एक rising channel में चल रहा है. October में demand zone और trendline से bounce आया, और अब price upper trendline को test कर रहा है. पिछले पाँच दिन की range सिर्फ़ 5.8 percent है, ATR contraction 0.81 है, और volume normal का सिर्फ़ 70 percent — यानी volatility और selling दोनों कम हो रहे हैं.",
+        "levels": "तो levels क्या हैं? Scanner के हिसाब से watch करने वाला level है 2392, जो current price से सिर्फ़ 0.8 percent ऊपर है. इसके ऊपर momentum आ सकता है. और अगर price 2215 के नीचे जाता है, तो ये setup invalid माना जाएगा — यानी लगभग 7.4 percent का risk zone."
+      },
+      "site_scroll": "assets/web/anandrathi_full.jpg"
+    },
+    {
+      "id": "techm",
+      "ticker": "TECHM",
+      "name": "Tech Mahindra",
+      "sector": "Technology",
+      "industry": "IT Services",
+      "website": "techmahindra.com",
+      "site_video": "",
+      "cmp": 1831.0,
+      "score": 70,
+      "r3m": 12.0,
+      "r1m": 22.8,
+      "from_high": -1.6,
+      "range5d": 5.4,
+      "atr": 1.05,
+      "voldry": 0.54,
+      "watch": 1861.86,
+      "invalid": 1733.2,
+      "risk": 6.9,
+      "about": [
+        "IT services & solutions — India, Americas, Europe",
+        "AI push: TechM Orion (agentic AI), Autonomous Operations Center",
+        "App modernization, DevSecOps & quality-engineering platforms"
+      ],
+      "metrics": [
+        [
+          "Market Cap",
+          "₹1.79 L Cr",
+          "n"
+        ],
+        [
+          "PE (TTM)",
+          "29.4",
+          "n"
+        ],
+        [
+          "Forward PE",
+          "20.5",
+          "g"
+        ],
+        [
+          "Price / Book",
+          "5.5",
+          "n"
+        ],
+        [
+          "ROE",
+          "19.2%",
+          "g"
+        ],
+        [
+          "Profit Margin",
+          "9.0%",
+          "b"
+        ],
+        [
+          "Revenue Growth",
+          "+15.6%",
+          "g"
+        ],
+        [
+          "Earnings Growth",
+          "+32.5%",
+          "g"
+        ],
+        [
+          "Debt / Equity",
+          "0.07x",
+          "g"
+        ],
+        [
+          "Institutional",
+          "44.4%",
+          "n"
+        ]
+      ],
+      "good": "Earnings +32.5% · Forward PE 20.5 < PE 29.4",
+      "concern": "Profit margin only 9% — low for large IT",
+      "charts": {
+        "monthly": {
+          "focus": [
+            0.8,
+            0.3
+          ],
+          "caption": "Multi-year resistance ~1837 — tested since 2022",
+          "chips": [
+            "2022 top 1837",
+            "Support 1164",
+            "Support 985"
+          ]
+        },
+        "weekly": {
+          "focus": [
+            0.82,
+            0.314
+          ],
+          "caption": "2-year consolidation below 1837 · higher lows on trendline",
+          "chips": [
+            "Rising trendline",
+            "Higher lows",
+            "RSI ~70"
+          ]
+        },
+        "daily": {
+          "focus": [
+            0.91,
+            0.236
+          ],
+          "caption": "Sharp Oct rally from ~1450 · tight inside supply zone 1760–1840",
+          "chips": [
+            "5D range 5.4%",
+            "ATR 1.05",
+            "Vol 0.54x"
+          ]
+        }
+      },
+      "vo": {
+        "intro": "Stock नंबर दो — Tech Mahindra. Technology sector, IT services. Current price 1831 रुपये, और scan score 70. पिछले एक महीने में ये stock लगभग 23 percent चढ़ा है.",
+        "business": "Tech Mahindra, Mahindra group की IT services company है, जो India, America और Europe में clients को software और digital services देती है. अब इसका बड़ा focus AI पर है — जैसे TechM Orion, एक agentic AI platform, और Autonomous Operations Center, जो AI से IT operations चलाता है. साथ में application modernization और testing platforms भी हैं.",
+        "fund": "Fundamentals में अच्छी बात — earnings growth 32 percent से ज़्यादा, revenue growth लगभग 16 percent, और forward PE 20 के आसपास, जो trailing PE 29 से काफ़ी कम है — मतलब आगे earnings बढ़ने की उम्मीद है. Debt भी लगभग zero. चिंता की बात — profit margin सिर्फ़ 9 percent है, जो बड़ी IT companies के मुक़ाबले कम है. Institutional holding 44 percent है.",
+        "monthly": "Monthly chart बहुत interesting है. 2022 में stock ने लगभग 1837 का top बनाया था, और तब से ये level कई बार test हो चुका है — 2024, 2025 और अब फिर से. यानी ये एक multi-year resistance है. नीचे 1164 और 985 strong support levels रहे हैं.",
+        "weekly": "Weekly पर 2025 के low से एक rising trendline बनी है. Price लगभग दो साल से 1837 के नीचे consolidate कर रहा है, और हर dip पर higher low बना है. अब price ठीक उसी resistance zone के पास है, और weekly RSI 70 के पास पहुँच गया है.",
+        "daily": "Daily chart पर October में 1450 के आसपास से एक तेज़ rally आई. उसके बाद price ऊपर लाल supply zone के अंदर, 1760 से 1840 के बीच, tight consolidate कर रहा है. Volume dry-up 0.54x है — यानी selling काफ़ी कम है. लेकिन ध्यान दें, ATR contraction 1.05 है, मतलब volatility अभी पूरी तरह सिकुड़ी नहीं है.",
+        "levels": "Level to watch है 1862, current price से 1.7 percent ऊपर — ये multi-year resistance के भी ऊपर है. और invalidation zone है 1733, यानी लगभग 6.9 percent risk."
+      },
+      "site_scroll": "assets/web/techm_full.jpg"
+    },
+    {
+      "id": "divis",
+      "ticker": "DIVISLAB",
+      "name": "Divi's Laboratories",
+      "sector": "Healthcare",
+      "industry": "Pharma — APIs & Generics",
+      "website": "divislabs.com",
+      "site_video": "",
+      "cmp": 10320.5,
+      "score": 75,
+      "r3m": 24.7,
+      "r1m": 7.6,
+      "from_high": 0.0,
+      "range5d": 4.4,
+      "atr": 1.12,
+      "voldry": 1.13,
+      "watch": 10330.82,
+      "invalid": 8860.0,
+      "risk": 14.2,
+      "about": [
+        "Generic APIs & intermediates — a global supplier",
+        "Custom synthesis & contract manufacturing for big pharma",
+        "Nutraceuticals: carotenoids like astaxanthin, lycopene",
+        "Export-heavy business"
+      ],
+      "metrics": [
+        [
+          "Market Cap",
+          "₹2.74 L Cr",
+          "n"
+        ],
+        [
+          "PE (TTM)",
+          "93.6",
+          "b"
+        ],
+        [
+          "Forward PE",
+          "68.0",
+          "b"
+        ],
+        [
+          "Price / Book",
+          "16.3",
+          "b"
+        ],
+        [
+          "ROE",
+          "n/a",
+          "n"
+        ],
+        [
+          "Profit Margin",
+          "26.0%",
+          "g"
+        ],
+        [
+          "Revenue Growth",
+          "+27.8%",
+          "g"
+        ],
+        [
+          "Earnings Growth",
+          "+65.7%",
+          "g"
+        ],
+        [
+          "Debt / Equity",
+          "0.00x",
+          "g"
+        ],
+        [
+          "Institutional",
+          "29.4%",
+          "n"
+        ]
+      ],
+      "good": "Revenue +27.8% · Earnings +65.7% · Zero debt",
+      "concern": "PE 93.6 — priced for perfection",
+      "charts": {
+        "monthly": {
+          "focus": [
+            0.84,
+            0.204
+          ],
+          "caption": "Decade-long uptrend · break above old high · at all-time high",
+          "chips": [
+            "Since 2013",
+            "BoS 2026",
+            "ATH"
+          ]
+        },
+        "weekly": {
+          "focus": [
+            0.8,
+            0.205
+          ],
+          "caption": "Range 5600–7076 → July breakout → new high",
+          "chips": [
+            "Range breakout",
+            "Strong candles",
+            "RSI > 75"
+          ]
+        },
+        "daily": {
+          "focus": [
+            0.858,
+            0.296
+          ],
+          "caption": "Consolidation 9000–9700 → breakout above 9732",
+          "chips": [
+            "5D range 4.4%",
+            "ATR 1.12",
+            "Vol 1.13x"
+          ]
+        }
+      },
+      "vo": {
+        "intro": "Stock नंबर तीन — Divi's Laboratories. Healthcare sector, pharma API manufacturing. Current price 10,320 रुपये, और इस हफ्ते का सबसे ऊँचा scan score — 75. पिछले तीन महीने में ये stock लगभग 25 percent चढ़ा है.",
+        "business": "Divi's Labs दुनिया की बड़ी API companies में से एक है — यानी दवाइयों में इस्तेमाल होने वाले active pharmaceutical ingredients बनाती है. ये बड़ी pharma companies के लिए custom synthesis और contract manufacturing भी करती है, और carotenoids जैसे nutraceuticals भी बनाती है, जो food और supplements में use होते हैं. Business का बड़ा हिस्सा export से आता है.",
+        "fund": "Growth के मामले में ये तीनों में सबसे आगे है — revenue growth लगभग 28 percent और earnings growth 66 percent. Profit margin 26 percent, और company पर बिल्कुल zero debt. लेकिन चिंता — valuation बहुत ऊँची है. PE लगभग 94, और market cap 2 लाख 74 हज़ार करोड़. Growth थोड़ी भी slow हुई, तो valuation पर दबाव आ सकता है.",
+        "monthly": "Monthly chart पर 2013 से एक लंबा, साफ़ uptrend है. 2021 में top बनाने के बाद 2023 तक correction आया, फिर stock वापस ऊपर आया, और 2026 में पुराने high को तोड़कर break of structure दिया. अब stock all-time high पर है.",
+        "weekly": "Weekly पर देखिए — 2025 से 2026 की शुरुआत तक stock 5600 से 7076 के बीच range में था. July 2026 में इस range से strong breakout आया, बड़ी green candles के साथ. फिर 9600 तक rally, हल्का pullback, और इस हफ्ते नया high. Weekly RSI 75 के ऊपर है, यानी momentum strong है, लेकिन stretched भी.",
+        "daily": "Daily chart पर April से rising trendline बनी हुई है. September-October में 9000 से 9700 के बीच consolidation हुआ, फिर 9732 के ऊपर breakout. पाँच दिन की range 4.4 percent है, तीनों में सबसे tight. लेकिन volume dry-up 1.13x है — यानी volume कम नहीं हुआ, बढ़ा है. ये base से ज़्यादा एक ongoing breakout जैसा दिखता है.",
+        "levels": "Level to watch है 10,331 — लगभग current price पर ही. यहाँ एक बात ज़रूरी है — scanner का invalidation zone 8860 है, यानी 14 percent से ज़्यादा risk, तीनों में सबसे बड़ा. तो position sizing पर ख़ास ध्यान देना होगा."
+      },
+      "site_scroll": "assets/web/divislab_full.jpg"
+    }
+  ],
+  "compare": {
+    "vo": "अब एक नज़र में तीनों stocks को compare करते हैं. Anand Rathi में volatility contraction सबसे साफ़ है, और risk 7.4 percent. Tech Mahindra multi-year resistance पर है, सबसे कम volume के साथ, risk 6.9 percent. और Divi's Labs में momentum और growth सबसे strong है, लेकिन risk भी सबसे ज़्यादा — 14 percent."
+  },
+  "outro": {
+    "headline": "PROCESS > PREDICTION",
+    "rules": [
+      "Invalidation level pehle tay karo",
+      "Risk ke hisaab se position size rakho",
+      "Apna research khud karo"
+    ],
+    "vo": "याद रखिए — scanner सिर्फ़ ये बताता है कि कहाँ देखना है, ये नहीं कि क्या ख़रीदना है. हमेशा पहले invalidation level तय करें, risk के हिसाब से position size रखें, और अपना research ख़ुद करें. ये video सिर्फ educational purpose के लिए है, कोई recommendation नहीं. अगर ये weekly scan आपको useful लगा, तो video like करें, channel subscribe करें, और comment में बताइए कि अगले हफ्ते कौन सा stock analyse करूँ. मिलते हैं अगले weekly scan में!"
+  },
+  "channel": {
+    "name": "Chartyaan",
+    "tagline": "Charts ki Udaan · Har Hafte",
+    "vo": "Chartyaan में आपका स्वागत है — जहाँ हर हफ्ते charts के साथ market की उड़ान आसान Hinglish में समझते हैं."
+  },
+  "market": {
+    "title": "Market ka Mood",
+    "indices": [
+      {
+        "id": "nifty",
+        "name": "NIFTY 50",
+        "ticker": "NIFTY",
+        "value": 25030.35,
+        "support": "22,700",
+        "resist": "25,700–26,374",
+        "charts": {
+          "monthly": {
+            "focus": [
+              0.868,
+              0.179
+            ],
+            "caption": "Long-term uptrend · 2024 se 22,000–26,374 range"
+          },
+          "weekly": {
+            "focus": [
+              0.83,
+              0.253
+            ],
+            "caption": "Rising trendline (~22,700) se strong bounce · big green candle"
+          },
+          "daily": {
+            "focus": [
+              0.884,
+              0.356
+            ],
+            "caption": "V-shape recovery · CHoCH above 24,830 · next supply 25,700–26,000"
+          }
+        },
+        "vo": "अब पहले market का mood समझते हैं. Nifty 25,030 पर है. Monthly chart पर long term uptrend बरकरार है — 2024 से index 22,000 और 26,374 के all-time high के बीच एक बड़े range में consolidate कर रहा है. Weekly chart पर Nifty ने rising trendline से, लगभग 22,700 के पास, ज़बरदस्त bounce लिया है, और इस हफ्ते एक बड़ी green candle बनी है. Daily chart पर October के low से V-shape recovery आई है, और 24,830 के ऊपर change of character दिख रहा है. अब ऊपर 25,700 से 26,000 का supply zone अगला resistance है."
+      },
+      {
+        "id": "banknifty",
+        "name": "BANK NIFTY",
+        "ticker": "BANKNIFTY",
+        "value": 59086.0,
+        "support": "53,800",
+        "resist": "60,350–61,500",
+        "charts": {
+          "monthly": {
+            "focus": [
+              0.861,
+              0.151
+            ],
+            "caption": "All-time high ke bilkul paas · strong long-term trend"
+          },
+          "weekly": {
+            "focus": [
+              0.852,
+              0.242
+            ],
+            "caption": "Trendline support se bounce · supply zone 60,350–61,500"
+          },
+          "daily": {
+            "focus": [
+              0.881,
+              0.27
+            ],
+            "caption": "Demand zone 53,800 se tez rally · RSI > 80 (overbought)"
+          }
+        },
+        "vo": "Bank Nifty 59,086 पर है. Monthly chart पर ये all-time high के बिल्कुल पास है. Weekly chart पर trendline support से bounce आया है, और ऊपर 60,350 से 61,500 का supply zone है. Daily chart पर 53,800 के demand zone से तेज़ rally आई है, लेकिन RSI 80 के ऊपर है — यानी short term में market overbought है."
+      },
+      {
+        "id": "sensex",
+        "name": "SENSEX",
+        "ticker": "SENSEX",
+        "value": 81028.02,
+        "support": "72,000",
+        "resist": "83,000–86,000",
+        "charts": {
+          "monthly": {
+            "focus": [
+              0.874,
+              0.16
+            ],
+            "caption": "Big uptrend intact · ATH ~86,000 ke neeche consolidation"
+          },
+          "weekly": {
+            "focus": [
+              0.83,
+              0.279
+            ],
+            "caption": "72,000 pe double-bottom jaisa structure · strong green candle"
+          },
+          "daily": {
+            "focus": [
+              0.857,
+              0.4
+            ],
+            "caption": "79,500 ka horizontal resistance toota · supply 83,000–86,000"
+          }
+        },
+        "vo": "Sensex 81,028 पर है. Monthly chart पर बड़ा uptrend intact है, और index 86,000 के all-time high के नीचे consolidate कर रहा है. Weekly chart पर 72,000 के support पर double bottom जैसा structure बना, और फिर एक strong green candle. Daily chart पर 79,500 का horizontal resistance टूट गया है. ऊपर 83,000 से 86,000 के बीच supply zones हैं."
+      }
+    ],
+    "mood": [
+      [
+        "Trend",
+        "Support se strong bounce",
+        "g"
+      ],
+      [
+        "Momentum",
+        "Daily RSI ~80 · overbought",
+        "a"
+      ],
+      [
+        "Next Hurdle",
+        "Supply zones paas hain",
+        "r"
+      ]
+    ],
+    "mood_vo": "तो overall market का mood — तीनों indices ने support से strong bounce लिया है, और trend फिर से positive दिख रहा है. लेकिन daily RSI overbought है, और ऊपर supply zones पास हैं. ऐसे market में breakout stocks अच्छा perform कर सकते हैं, पर chase करने से बचें — risk management सबसे ज़रूरी है."
+  }
+}

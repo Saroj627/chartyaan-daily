@@ -1,0 +1,14 @@
+daily/out/
+__pycache__/
+*.pyc
+motivation-engine/assets/voice/
+motivation-engine/assets/img/
+motivation-engine/assets/avatar/
+motivation-engine/assets/facecam/
+motivation-engine/assets/voice_user/
+motivation-engine/compositions/
+motivation-engine/index.html
+motivation-engine/.hyperframes/
+motivation-engine/node_modules/
+youtube_refresh_token.txt
+client_secret*.json
