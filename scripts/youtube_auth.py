@@ -16,7 +16,7 @@ def main():
     creds = flow.run_local_server(port=0, prompt="consent", access_type="offline")
     open("youtube_refresh_token.txt", "w").write(creds.refresh_token)
     c = json.load(open(path))["installed"]
-    print("✅ Done. Refresh token -> youtube_refresh_token.txt")
+    print("Done. Refresh token -> youtube_refresh_token.txt")
     print("GitHub Secrets me daalo:  YT_CLIENT_ID =", c["client_id"])
     print("                          YT_CLIENT_SECRET = (client_secret.json me 'client_secret')")
     print("                          YT_REFRESH_TOKEN = (youtube_refresh_token.txt ki line)")
