@@ -15,6 +15,9 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: write     # to save status/ and the names cache back to the repo
+
 concurrency:
   group: daily-video
   cancel-in-progress: false
@@ -57,7 +60,11 @@ jobs:
         run: pip install -q -r requirements.txt
 
       - name: Build + render video
-        run: python tools/build_daily.py "${{ steps.pick.outputs.bundle }}" --render
+        id: build
+        run: |
+          mkdir -p status
+          set -o pipefail
+          python tools/build_daily.py "${{ steps.pick.outputs.bundle }}" --render 2>&1 | tee status/build.log
 
       - name: Keep the video for 3 days (Actions artifact)
         uses: actions/upload-artifact@v4
@@ -76,7 +83,9 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python scripts/youtube_upload.py "daily/out/${{ steps.pick.outputs.date }}"
+        run: |
+          set -o pipefail
+          python scripts/youtube_upload.py "daily/out/${{ steps.pick.outputs.date }}" 2>&1 | tee status/youtube.log
 
       - name: Telegram message
         if: always()
@@ -85,12 +94,31 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           JOB_STATUS: ${{ job.status }}
-        run: python scripts/notify_telegram.py "daily/out/${{ steps.pick.outputs.date }}"
-
-      - name: Remember names cache
-        if: success()
+        id: tg
         run: |
+          set -o pipefail
+          python scripts/notify_telegram.py "daily/out/${{ steps.pick.outputs.date }}" 2>&1 | tee status/telegram.log
+
+      - name: Save run status (so the PC can read what happened)
+        if: always()
+        run: |
+          D="${{ steps.pick.outputs.date }}"
+          mkdir -p status
+          python - "$D" <<'PY'
+          import json, os, sys, glob
+          tail = lambda f: open(f, encoding="utf-8", errors="ignore").read().splitlines()[-40:] if os.path.exists(f) else []
+          yt = f"daily/out/{sys.argv[1]}/youtube.json"
+          st = {"date": sys.argv[1], "run": os.environ["RUN_URL"],
+                "build": "${{ steps.build.outcome }}", "youtube": "${{ steps.yt.outcome }}", "telegram": "${{ steps.tg.outcome }}",
+                "youtube_result": json.load(open(yt)) if os.path.exists(yt) else None,
+                "build_log": tail("status/build.log"), "youtube_log": tail("status/youtube.log"), "telegram_log": tail("status/telegram.log")}
+          json.dump(st, open(f"status/run_{sys.argv[1]}.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          rm -f status/*.log
           git config user.name "chartyaan-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add daily/names.json
-          git diff --cached --quiet || (git commit -q -m "names cache" && git push -q) || true
+          git add status daily/names.json
+          git commit -q -m "run status $D" || true
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
