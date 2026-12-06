@@ -41,7 +41,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - uses: actions/setup-node@v4
-        with: { node-version: "20" }
+        with: { node-version: "22" }
+
+      - name: HyperFrames (same version as the PC)
+        run: npm install -g hyperframes@0.10.15 --silent
 
       - name: System packages (ffmpeg, Hindi fonts)
         run: |
