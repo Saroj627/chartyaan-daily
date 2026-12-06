@@ -112,13 +112,19 @@ jobs:
                 "build": "${{ steps.build.outcome }}", "youtube": "${{ steps.yt.outcome }}", "telegram": "${{ steps.tg.outcome }}",
                 "youtube_result": json.load(open(yt)) if os.path.exists(yt) else None,
                 "build_log": tail("status/build.log"), "youtube_log": tail("status/youtube.log"), "telegram_log": tail("status/telegram.log")}
-          json.dump(st, open(f"status/run_{sys.argv[1]}.json", "w"), ensure_ascii=False, indent=1)
+          json.dump(st, open(f"/tmp/run_{sys.argv[1]}.json", "w"), ensure_ascii=False, indent=1)
           PY
-          rm -f status/*.log
+          cp daily/names.json /tmp/names.json
           git config user.name "chartyaan-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add status daily/names.json
-          git commit -q -m "run status $D" || true
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          for i in 1 2 3; do
+            # start from the newest main every time (another run may have pushed meanwhile), then add only our 2 files
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p status && cp "/tmp/run_${D}.json" "status/run_${D}.json" && cp /tmp/names.json daily/names.json
+            git add status daily/names.json
+            git commit -q -m "run status $D (run ${{ github.run_number }})" || break
+            git push -q origin HEAD:main && break
+            sleep 5
+          done
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
