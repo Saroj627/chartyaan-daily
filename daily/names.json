@@ -1,5 +1,6 @@
 {
  "ABCAPITAL": "Aditya Birla Capital",
+ "ACE": "Action Construction Equipment",
  "ASAHIINDIA": "Asahi India Glass",
  "ATHERENERG": "Ather Energy",
  "COFORGE": "Coforge",
@@ -12,6 +13,7 @@
  "IDFCFIRSTB": "IDFC First Bank",
  "INDHOTEL": "The Indian Hotels Company",
  "INDIGO": "InterGlobe Aviation",
+ "KALYANKJIL": "Kalyan Jewellers India",
  "KPRMILL": "K.P.R. Mill",
  "LALPATHLAB": "Dr. Lal PathLabs",
  "LICHSGFIN": "LIC Housing Finance",
@@ -22,6 +24,9 @@
  "PVRINOX": "PVR INOX",
  "PWL": "Physicswallah",
  "SAILIFE": "Sai Life Sciences",
+ "UNIONBANK": "Union Bank of India",
  "VIJAYA": "Vijaya Diagnostic Centre",
- "WIPRO": "Wipro"
+ "WELSPUNLIV": "Welspun Living",
+ "WIPRO": "Wipro",
+ "ZYDUSLIFE": "Zydus Lifesciences"
 }
