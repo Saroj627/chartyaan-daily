@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-11",
+ "run": "https://github.com/Saroj627/chartyaan-daily/actions/runs/48793462442",
+ "build": "failure",
+ "youtube": "skipped",
+ "telegram": "success",
+ "youtube_result": null,
+ "build_log": [
+  "  TTS -> daily-20261211-cold",
+  "    retry 1 NoAudioReceived",
+  "    retry 2 NoAudioReceived",
+  "    retry 3 NoAudioReceived",
+  "    retry 4 NoAudioReceived",
+  "    retry 5 NoAudioReceived",
+  "    retry 6 NoAudioReceived",
+  "    retry 7 NoAudioReceived",
+  "    retry 8 NoAudioReceived",
+  "    retry 9 NoAudioReceived",
+  "    retry 10 NoAudioReceived",
+  "    retry 11 NoAudioReceived",
+  "    retry 12 NoAudioReceived",
+  "TTS failed for daily-20261211-cold - check internet and run again",
+  "Traceback (most recent call last):",
+  "  File \"/home/runner/work/chartyaan-daily/chartyaan-daily/tools/build_daily.py\", line 423, in <module>",
+  "    main()",
+  "  File \"/home/runner/work/chartyaan-daily/chartyaan-daily/tools/build_daily.py\", line 410, in main",
+  "    subprocess.run(cmd, check=True, env=env)",
+  "  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 571, in run",
+  "    raise CalledProcessError(retcode, process.args,",
+  "subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '/home/runner/work/chartyaan-daily/chartyaan-daily/tools/build_motivation.py', 'daily-20261211', '--render']' returned non-zero exit status 1."
+ ],
+ "youtube_log": [
+  "upload 13%",
+  "upload 26%",
+  "upload 39%",
+  "upload 53%",
+  "upload 66%",
+  "upload 79%",
+  "upload 93%",
+  "Uploaded (private): https://youtu.be/lCwZDBg6Mz8",
+  "thumbnail set"
+ ],
+ "telegram_log": [
+  "telegram sent"
+ ]
+}
