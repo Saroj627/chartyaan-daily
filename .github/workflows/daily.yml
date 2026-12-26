@@ -1,7 +1,7 @@
 name: Chartyaan Daily video
 
 # Oracle pushes bundles/bundle_<date>.json at 4:10 PM IST, right after the scans -> this builds the video,
-# uploads it to YouTube as PRIVATE, and sends the link on Telegram.
+# uploads it to YouTube, and sends the link on Telegram. YouTube makes it public at AUTO_PUBLIC_AT (below).
 on:
   push:
     paths: ["bundles/bundle_*.json"]
@@ -76,13 +76,14 @@ jobs:
             daily/out/${{ steps.pick.outputs.date }}/upload.md
           retention-days: 3
 
-      - name: Upload to YouTube (private)
+      - name: Upload to YouTube (scheduled public)
         id: yt
         if: ${{ github.event_name == 'push' || github.event.inputs.upload == 'true' }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          AUTO_PUBLIC_AT: "17:00"     # IST; "" = always stay private
         run: |
           set -o pipefail
           python scripts/youtube_upload.py "daily/out/${{ steps.pick.outputs.date }}" 2>&1 | tee status/youtube.log

@@ -11,8 +11,14 @@ def main():
     yt = os.path.join(outdir, "youtube.json")
     if ok and os.path.exists(yt):
         y = json.load(open(yt, encoding="utf-8"))
-        msg = (f"✅ Chartyaan Daily ready (PRIVATE)\n{y['title']}\n\n▶️ {y['url']}\n🛠 Studio: {y['studio']}\n\n"
-               "Dekh lo, theek ho to Studio me Public kar do.")
+        if y.get("public_at"):
+            head = f"✅ Chartyaan Daily ready\n🕔 {y['public_at']} pe apne aap PUBLIC hogi"
+            foot = (f"Sab theek hai to kuch mat karo.\n🛑 Galti dikhe to {y['public_at']} se pehle: Studio link → Visibility → "
+                    "Private → Save.")
+        else:
+            head = "✅ Chartyaan Daily ready (PRIVATE)"
+            foot = "Dekh lo, theek ho to Studio me Public kar do."
+        msg = f"{head}\n{y['title']}\n\n▶️ {y['url']}\n🛠 Studio: {y['studio']}\n\n{foot}"
     elif ok:
         msg = f"✅ Chartyaan Daily video ban gayi (YouTube upload abhi set nahi).\nDownload: {run}"
     else:
