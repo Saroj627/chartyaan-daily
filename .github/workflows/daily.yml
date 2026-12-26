@@ -1,6 +1,6 @@
 name: Chartyaan Daily video
 
-# Oracle pushes bundles/bundle_<date>.json after the evening scans -> this builds the video,
+# Oracle pushes bundles/bundle_<date>.json at 4:10 PM IST, right after the scans -> this builds the video,
 # uploads it to YouTube as PRIVATE, and sends the link on Telegram.
 on:
   push:
@@ -121,6 +121,7 @@ jobs:
             # start from the newest main every time (another run may have pushed meanwhile), then add only our 2 files
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p status && cp "/tmp/run_${D}.json" "status/run_${D}.json" && cp /tmp/names.json daily/names.json
+            git rm -q --cached --ignore-unmatch status/*.log; rm -f status/*.log     # logs are already inside the json
             git add status daily/names.json
             git commit -q -m "run status $D (run ${{ github.run_number }})" || break
             git push -q origin HEAD:main && break

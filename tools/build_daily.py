@@ -9,7 +9,7 @@ Output: daily/out/<date>/  (episode.json, Chartyaan_Daily_<date>.mp4, thumbnail.
 SEBI / privacy rule (decided 2026-12-06): only "level to watch" + "invalidation" wording.
 Never Buy/Entry/Target/Qty/Deploy. The Oracle bundle already drops those fields.
 """
-import datetime as dt, json, os, subprocess, sys
+import datetime as dt, json, os, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, "tools")
@@ -71,6 +71,25 @@ def yf_bars(ticker, day, n=160):
             for i, r in df.iterrows() if r["Close"] == r["Close"]]
     return [[d, round(o, 2), round(h, 2), round(l, 2), round(c, 2), int(v)] for d, o, h, l, c, v in rows][-n:]
 
+def nifty_settled(day):
+    """NSE sets the final index close around 3:39 PM; before that Yahoo shows the last traded value (up to 0.3% off)."""
+    import yfinance as yf
+    try:
+        t = yf.Ticker("^NSEI").get_history_metadata().get("regularMarketTime")
+        t = dt.datetime.fromtimestamp(t, dt.timezone(dt.timedelta(hours=5, minutes=30)))
+        return t.strftime("%Y-%m-%d %H:%M") >= f"{day} 15:35"
+    except Exception:
+        return True          # no time info: the date checks still apply
+
+def fill_prev(bars, prev_day, broker_days):
+    """Put the previous day's candle back from the broker data if Yahoo skipped it (only a settled close, 15:38+)."""
+    if len(bars) >= 2 and bars[-2][0] < prev_day:
+        for d in broker_days or []:
+            if d[0] == prev_day and d[6] >= "15:35":
+                print(f"Yahoo me {prev_day} ka Nifty candle nahi tha -> broker data se bhara")
+                return bars[:-1] + [d[:6]] + bars[-1:]
+    return bars
+
 def names_for(symbols):
     cache = json.load(open(NAMES, encoding="utf-8")) if os.path.exists(NAMES) else {}
     miss = [s for s in symbols if s not in cache]
@@ -114,16 +133,31 @@ def build_episode(b):
     nm = lambda s: names.get(s, s)
 
     # ---- indices + sectors (yfinance)
+    # The run now starts soon after the close, so today's candle may lag a little: wait for it, and never
+    # publish yesterday's numbers under today's date.
+    # Yahoo sometimes misses the previous day too (23 Dec 2026: change was measured from 2 days back), so both the
+    # last two candles must be the last two trading days, as seen in our own stock data.
+    prev_day = sorted({v[-2][0] for v in b["ohlc"].values() if len(v) > 1 and v[-1][0] == day} or {""})[-1]
+    if not prev_day:
+        raise SystemExit(f"{day} ka stock data bundle me nahi hai - video nahi banayi (chhutti?).")
     idx = {}
-    for name, tk in INDICES:
-        bars = [x for x in yf_bars(tk, day) if x[0] <= day]
-        if len(bars) >= 2:
-            idx[name] = bars
-    nifty = idx.get("NIFTY 50")
+    for attempt in range(7):
+        idx = {}
+        for name, tk in INDICES:
+            bars = [x for x in yf_bars(tk, day) if x[0] <= day]
+            if name == "NIFTY 50":
+                bars = fill_prev(bars, prev_day, b.get("nifty_days"))
+            if len(bars) >= 2 and bars[-1][0] == day and bars[-2][0] == prev_day:
+                idx[name] = bars
+        settled = nifty_settled(day)
+        if "NIFTY 50" in idx and settled and (len(idx) == len(INDICES) or attempt >= 2):
+            break
+        if attempt < 6:
+            print(f"index data for {day} not complete yet ({', '.join(idx) or 'none'}), waiting 90s ...", flush=True)
+            time.sleep(90)
+    nifty = idx.get("NIFTY 50") if settled else None
     if not nifty:
-        raise SystemExit("Nifty data nahi mila (yfinance). Internet / ticker check karo.")
-    if nifty[-1][0] != day:
-        print(f"⚠️ Nifty ka last candle {nifty[-1][0]} hai, {day} nahi — chhutti ka din? Last available use ho raha hai.")
+        raise SystemExit(f"Nifty ka {day} ka data nahi mila - video nahi banayi (chhutti, ya Yahoo data late).")
     def chg(bars):
         c, p = bars[-1][4], bars[-2][4]
         return round(c - p, 2), round((c - p) / p * 100, 2)
@@ -131,7 +165,7 @@ def build_episode(b):
     for name, tk in SECTORS:
         try:
             bars = [x for x in yf_bars(tk, day, 5) if x[0] <= day]
-            if len(bars) >= 2 and bars[-1][0] == nifty[-1][0]:
+            if len(bars) >= 2 and bars[-1][0] == day and bars[-2][0] == prev_day:
                 secs.append({"name": name, "pct": chg(bars)[1]})
         except Exception as e:
             print("sector skip", name, e)
@@ -289,7 +323,7 @@ def build_episode(b):
             sc["vo"] = sc["vo"].replace(k, v)
     ep = {"ep": 0, "daily": True, "slug": f"daily-{day.replace('-', '')}", "title": f"Chartyaan Daily {nice}",
           "header": f"DAILY · {d.day} {MONTHS_HI[d.month][:3].upper()} {d.year} · MARKET + SCAN",
-          "series": "Money · Mindset · Market", "voice": "hi-IN-MadhurNeural", "voice_rate": "+6%", "avatar": False, "thumb_photo": False,
+          "series": "Money · Mindset · Market", "voice": "hi-IN-MadhurNeural", "voice_rate": "+16%", "tail_pad": 0.85, "avatar": False, "thumb_photo": False,
           "out_name": f"Chartyaan_Daily_{day}.mp4", "skip_images": [], "scenes": scenes,
           "_meta": {"nifty_pct": n_pct, "nifty_close": last, "breakouts": [x["symbol"] for x in br], "near": [x["symbol"] for x in near[:5]],
                     "ema": [x["symbol"] for x in ema_rows], "momentum": top_mom, "sectors": secs[:2] + secs[-2:], "names": {s: nm(s) for s in syms}}}

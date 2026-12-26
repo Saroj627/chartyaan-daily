@@ -105,6 +105,33 @@ def ohlc(symbols, day):
     c.close()
     return out
 
+def market_open(day):
+    """True if the daily store has a candle for `day` (False = market holiday, or daily_store.py did not run)."""
+    c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    try:
+        return any(c.execute("select 1 from daily where symbol=? and d=?", (s, day)).fetchone()
+                   for s in ("RELIANCE", "HDFCBANK", "INFY", "SBIN", "ITC"))
+    finally:
+        c.close()
+
+def nifty_days(day, n=4):
+    """Last few Nifty daily candles built from the broker 1-minute file (backup when Yahoo misses a day)."""
+    p = os.path.join(HOME, "market_data", "nifty_1m.csv")
+    try:
+        with open(p, "rb") as fh:
+            fh.seek(max(os.path.getsize(p) - 250_000, 0))
+            rows = [l.split(",") for l in fh.read().decode("utf-8", "ignore").splitlines()[1:]]
+    except OSError:
+        return []
+    out = {}
+    for r in rows:
+        if len(r) < 5 or r[0][:10] > day:
+            continue
+        o, h, l, c = map(float, r[1:5])
+        d = out.setdefault(r[0][:10], [r[0][:10], o, h, l, c, 0, r[0][11:16]])
+        d[2], d[3], d[4], d[6] = max(d[2], h), min(d[3], l), c, r[0][11:16]
+    return [out[k] for k in sorted(out)][-n:]      # last item = time of the last row (15:38+ means settled close)
+
 def main():
     args = [a for a in sys.argv[1:]]
     day = args[0] if args and args[0] != "-" else (dt.datetime.utcnow() + dt.timedelta(hours=5, minutes=30)).date().isoformat()
@@ -113,6 +140,8 @@ def main():
     syms = set(b["momentum"]["top"]) | {x["symbol"] for x in b["vcp"]["breakouts"]} \
         | {x["symbol"] for x in b["vcp"]["near"][:5]} | {x["symbol"] for x in b["ema"]}
     b["ohlc"] = ohlc(sorted(syms), day)
+    b["market_open"] = market_open(day)
+    b["nifty_days"] = nifty_days(day)
     b["counts"] = {"momentum": len(b["momentum"]["rows"]), "vcp_breakouts": len(b["vcp"]["breakouts"]),
                    "vcp_near": len(b["vcp"]["near"]), "ema": len(b["ema"])}
     js = json.dumps(b, ensure_ascii=False, separators=(",", ":"))

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Chartyaan Daily — Oracle cron (Mon–Fri 7:05 PM IST): make today's bundle and push it to GitHub.
+# Chartyaan Daily — Oracle cron (Mon–Fri 4:10 PM IST): make today's bundle and push it to GitHub.
 # The push starts the GitHub Actions workflow that renders + uploads the video.
 # Token: ~/chartyaan_daily/.github_token (fine-grained, ONLY repo chartyaan-daily, Contents: read & write). chmod 600.
 set -euo pipefail
@@ -13,6 +13,10 @@ FILE="$(echo "$OUT" | awk '{print $1}')"
 echo "$(date '+%F %T') $OUT"
 if grep -q '"vcp_breakouts":0,"vcp_near":0,"ema":0' "$FILE" && grep -q '"momentum":0' "$FILE"; then
   echo "Aaj koi scan data nahi (chhutti?) -> skip"; exit 0
+fi
+
+if grep -q '"market_open":false' "$FILE"; then
+  echo "$DAY ka candle nahi hai (chhutti, ya daily_store fail) -> video skip"; exit 0
 fi
 
 DEST="bundles/bundle_${DAY}.json"

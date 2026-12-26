@@ -1455,7 +1455,7 @@ def main():
         sid = sc["id"]
         src, vd, words = get_voice(sc)
         lead = bv.BRAND_VO_DELAY if sc["type"] == "brand" else PAD_IN
-        dur = round(lead + vd + PAD_OUT + (0.6 if sc["type"] != "brand" else 0), 2)
+        dur = round(lead + vd + (EP.get("tail_pad", PAD_OUT + 0.6) if sc["type"] != "brand" else PAD_OUT), 2)
         open(os.path.join(COMP, sid + ".html"), "w", encoding="utf-8").write(inject_facecam(sid, sc, TYPES[sc["type"]](sid, dur, words, sc)))
         hosts.append(f'<div id="{sid}" class="clip" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>')
         audios.append(f'<audio id="vo-{sid}" class="clip" src="{src}" data-start="{t+lead:.2f}" data-duration="{vd:.2f}" data-track-index="3" data-volume="1"></audio>')
